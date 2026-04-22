@@ -373,7 +373,7 @@ if analyze_btn or "last_result" in st.session_state:
     # ── Main Chart ────────────────────────────────────────────────────────
     st.markdown('<div class="section-label">📉 Technical Chart</div>', unsafe_allow_html=True)
     fig = build_main_chart(indicators, ticker, decision)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.markdown("---")
 

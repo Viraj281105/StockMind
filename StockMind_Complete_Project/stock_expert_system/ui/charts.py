@@ -179,7 +179,9 @@ def build_confidence_gauge(confidence: float, decision: str) -> go.Figure:
 
     fig.update_layout(
         height=250,
-        **LAYOUT_BASE,
+        paper_bgcolor=COLORS["background"],
+        plot_bgcolor=COLORS["surface"],
+        font=dict(color=COLORS["text"], family="monospace"),
         margin=dict(l=20, r=20, t=20, b=10),
     )
     return fig
@@ -199,13 +201,26 @@ def build_probability_bar(fused_probs: dict) -> go.Figure:
         textposition="outside",
     ))
 
+    layout = LAYOUT_BASE.copy()
+
+    layout["xaxis"] = dict(
+        range=[0, 105],
+        title="Probability (%)",
+        gridcolor=COLORS["border"]
+    )
+
+    layout["yaxis"] = dict(
+        gridcolor=COLORS["border"]
+    )
+
+    layout["margin"] = dict(
+        l=60, r=40, t=40, b=20
+    )
+
     fig.update_layout(
         height=180,
-        **LAYOUT_BASE,
+        **layout,
         title=dict(text="Probability Distribution", font=dict(size=13)),
-        xaxis=dict(range=[0, 105], title="Probability (%)", gridcolor=COLORS["border"]),
-        yaxis=dict(gridcolor=COLORS["border"]),
-        margin=dict(l=60, r=40, t=40, b=20),
         showlegend=False,
     )
     return fig
